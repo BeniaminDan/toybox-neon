@@ -1,0 +1,76 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    background: #140d10;
+    color: #f4efe6;
+    font:
+        15px/1.45 system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#wall {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+
+/* Long choices wrap in the phone sheet once the font is in, so the toolbar measures them right. */
+html.font-ready {
+    --choices-wrap: wrap;
+}
+
+/* A Bible verse that fades in over the wall for a few seconds. */
+.verse {
+    position: fixed;
+    bottom: 132px; /* above the toolbar and its toasts */
+    left: 50%;
+    z-index: 5;
+    width: max-content;
+    max-width: min(520px, calc(100vw - 32px));
+    margin: 0;
+    padding: 10px 18px;
+    border-radius: 16px;
+    background: rgb(20 10 14 / 0.65);
+    color: #fff;
+    text-align: center;
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.8s;
+    pointer-events: none;
+}
+
+.verse.show {
+    opacity: 1;
+}
+
+.verse cite {
+    display: block;
+    margin-top: 3px;
+    font-size: 12.5px;
+    font-style: normal;
+    opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .verse {
+        transition: none;
+    }
+}
